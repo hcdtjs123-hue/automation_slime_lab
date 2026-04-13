@@ -65,19 +65,22 @@ async function main() {
   const page    = await context.newPage();
 
   try {
-    // 1. Login sekali
+    // 1. Login sekali dan navigasi ke halaman Report
     await login(page);
-
-    // 2. Loop setiap entry
+    
+    // 2. Loop setiap entry (hanya isi date range dan export, tanpa navigasi ulang)
     for (let i = 0; i < exportPlan.length; i++) {
+      
+      await navigateToTransactionReport(page);
+
       const entry = exportPlan[i];
       const { rangeValue, label } = buildDateRangeFromEntry(entry);
-
+      
       console.log(`\n--- Entry ${i + 1}/${exportPlan.length} ---`);
       console.log('[main] range  :', rangeValue);
       console.log('[main] label  :', label);
-
-      await navigateToTransactionReport(page);
+      
+      // await navigateToTransactionReport(page);
       const savedPath = await exportTransactionDetail(page, rangeValue, label);
       console.log(`[main] ✅ tersimpan: ${savedPath}`);
     }

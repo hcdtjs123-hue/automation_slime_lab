@@ -106,6 +106,16 @@ export async function exportTransactionDetail(
   await download.saveAs(filePath);
   console.log('[export] file disimpan ke:', filePath);
 
+  // ── 6. Tutup modal/popup ───────────────────────────────────────────────────
+  console.log('[export] menutup modal/popup...');
+  // Tekan tombol Escape untuk menutup modal. 
+  // Atau bisa klik di body (0,0) untuk click outside.
+  await page.keyboard.press('Escape');
+  await sleep();
+  
+  // Alternatif jika modal membandel, klik pojok layar:
+  await page.mouse.click(0, 0);
+  
   await waitForPageLoad(page);
   await sleep();
 
