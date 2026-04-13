@@ -1,0 +1,25 @@
+{
+  "name": "slime_lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright automation script for Slime Lab report export.",
+  "main": "src/slime-export.js",
+  "scripts": {
+    "start": "ts-node src/slime-export.ts",
+    "build": "tsc",
+    "start:js": "node dist/slime-export.js",
+    "doctor": "ts-node scripts/doctor.ts",
+    "install:browsers": "playwright install chromium"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "exceljs": "^4.4.0",
+    "playwright": "^1.55.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@types/node": "^25.6.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  }
+}
